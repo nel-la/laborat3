@@ -11,19 +11,19 @@ int vvod(){
     int now=0;
     char nex;
 
-    while (k<){
+    while (k<){  // max разм ввода
         int res= scanf(%d%c, &now, &nex);
 
         if (res==0){
             scanf("%*[^n]");
-            scanf(%)
+            scanf("%*c");
             break;
         }
 
         arr[k]= now;
         k++;
 
-        if (nex = '\n' || res == 1){
+        if (nex =='\n' || res == 1){
             break;
         }
     }
