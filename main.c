@@ -23,7 +23,7 @@ int vvod(){
         arr[k]= now;
         k++;
 
-        if (nex = '\n' || res = 1){
+        if (nex = '\n' || res == 1){
             break;
         }
     }
