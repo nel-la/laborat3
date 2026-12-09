@@ -10,6 +10,6 @@ void pushFront(int value);
 void pushBack( int value);
 int popFront();
 int popBack();
-void toFile(char *myfile);
-
+void toFile(char *myfile, char *what_to_do);
+Elem* startE();
 #endif
