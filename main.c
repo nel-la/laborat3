@@ -5,8 +5,6 @@
 
 int go_on_or_end();
 int vvod();
-int vvod1();
-void toFile(char *myfile);
 
 int main(int argc, char *argv[]){
     SetConsoleCP(65001);
@@ -26,12 +24,19 @@ int main(int argc, char *argv[]){
         }
     }
     return 0;
-
 }
 
 int go_on_or_end(){
-    printf("Если Вы хотите ввести числа заново, введите 1,\n если хотите завершить программу, введите 0 либо что-то другое\n");
-        int prod = vvod1();
+    printf("Если Вы хотите ввести числа заново, введите 1,\nесли хотите завершить программу, введите 0 либо что-то другое\n");
+        int prod;
+        int right_or_not= scanf("%d", &prod);
+        if (right_or_not == 0){
+            scanf("%*[^\n]");
+            scanf("%*c");
+            return 0;
+        }
+
+
         if (prod!=1){
             return 0;
         }
@@ -45,8 +50,8 @@ int vvod(){
     int now=0;
     char nex;
 
-    while (1){  // max разм ввода изменить потом
-        int res= scanf(%d%c, &now, &nex);
+    while (1){
+        int res= scanf("%d%c", &now, &nex);
 
         if (res==0){
             scanf("%*[^n]");
@@ -65,44 +70,4 @@ int vvod(){
         return -1;
     }
     return k;
-}
-
-int vvod1(){
-    int vvvod;
-    char str[100];
-    int k=0;
-    while(k<1 && scanf("%d", &vvvod)!=0){
-        k+=1;
-    }
-    if (k== 1){
-        return vvvod;
-    }
-    if (scanf(" %[^\n]", str)==1){
-        return -1;
-    }
-    return vvvod;
-}
-
-void toFile(char *myfile){
-    FILE *fp= fopen(myfile, "w");
-
-    if (fp == NULL){
-        printf("Файл не открывается\n");
-        return;
-    }
-    Elem *p=BegL;
-    while (p!= NULL){
-        fprintf(fp, "%d", p->inf);
-        p = p->next;
-    }
-    if (ferror(fp)){
-        printf("Была ошибка\n");
-    }
-
-    if (fclose(fp)!=0){
-        printf("Ошибка!\n");
-    }
-    else{
-        printf("Всё записалось в файл\n");
-    }
 }

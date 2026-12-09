@@ -72,3 +72,28 @@ int popBack(){
     free(p);
     return value;
 }
+
+
+void toFile(char *myfile){
+    FILE *fp= fopen(myfile, "w");
+
+    if (fp == NULL){
+        printf("Файл не открывается\n");
+        return;
+    }
+    Elem *p=BegL;
+    while (p!= NULL){
+        fprintf(fp, "%d ", p->inf);
+        p = p->next;
+    }
+    if (ferror(fp)){
+        printf("Была ошибка\n");
+    }
+
+    if (fclose(fp)!=0){
+        printf("Ошибка!\n");
+    }
+    else{
+        printf("Всё записалось в файл\n");
+    }
+}

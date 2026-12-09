@@ -5,8 +5,11 @@ typedef struct elem{
     struct elem *prev;
     struct elem *next;
 } Elem;
-
-void;
-void;
+int isEmpty();
+void pushFront(int value);
+void pushBack( int value);
+int popFront();
+int popBack();
+void toFile(char *myfile);
 
 #endif
