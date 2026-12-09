@@ -11,7 +11,7 @@ int vvod(){
     int now=0;
     char nex;
 
-    while (k<){  // max разм ввода
+    while (1){  // max разм ввода изменить потом
         int res= scanf(%d%c, &now, &nex);
 
         if (res==0){
@@ -20,7 +20,7 @@ int vvod(){
             break;
         }
 
-        arr[k]= now;
+        pushBack(now);
         k++;
 
         if (nex =='\n' || res == 1){
