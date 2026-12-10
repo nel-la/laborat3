@@ -3,6 +3,7 @@
 
 #include "dequ.h"
 #include "sortf.h"
+#include "sorts.h"
 
 int go_on_or_end();
 int vvod();
@@ -18,7 +19,8 @@ int main(int argc, char *argv[]){
         printf("Введите числа для дека:\n");
         vvod();
         toFile(argv[1], "w");
-        bubbleSort();
+        //bubbleSort();
+        heapSort();
         toFile(argv[1], "a");
 
         int prod = go_on_or_end();

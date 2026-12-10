@@ -85,27 +85,28 @@ int knowSize(){
 
 int getEl(int k){
     int n=knowSize();
-    for (int i=0; i<k; i++){
-        pushBack(popFront());
-    }
-    int val=popFront();
-    pushFront(val);
-
-    for (int i=0; i<n-1-k; i++){
-        pushBack(popFront());
+    int val=0;
+    for (int i=0; i<n; i++){
+        int p= popFront();
+        if (i==k){
+            val= p;
+        }
+        pushBack(p);
     }
     return val;
 }
 
 int doNewEl(int k, int val){
     int n= knowSize();
-    for (int i=0; i<k; i++){
-        pushBack(popFront());
-    }
-    popFront()
-    pushFront(val);
-    for (int i=0; i<n-1-k; i++){
-        pushBack(popFront());
+    for (int i=0; i<n; i++){
+        int p = popFront();
+        if (i==k){
+            pushBack(val);
+        }
+        else{
+            pushBack(p);
+        }
+        //pushBack(popFront());
     }
 }
 
