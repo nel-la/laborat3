@@ -73,6 +73,42 @@ int popBack(){
     return value;
 }
 
+int knowSize(){
+    int n = 0;
+    Elem *p= BegL;
+    while (p!=NULL){
+        n++;
+        p=p->next;
+    }
+    return n;
+}
+
+int getEl(int k){
+    int n=knowSize();
+    for (int i=0; i<k; i++){
+        pushBack(popFront());
+    }
+    int val=popFront();
+    pushFront(val);
+
+    for (int i=0; i<n-1-k; i++){
+        pushBack(popFront());
+    }
+    return val;
+}
+
+int doNewEl(int k, int val){
+    int n= knowSize();
+    for (int i=0; i<k; i++){
+        pushBack(popFront());
+    }
+    popFront()
+    pushFront(val);
+    for (int i=0; i<n-1-k; i++){
+        pushBack(popFront());
+    }
+}
+
 
 void toFile(char *myfile, char *what_to_do){
     FILE *fp= fopen(myfile, what_to_do);

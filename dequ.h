@@ -10,6 +10,8 @@ void pushFront(int value);
 void pushBack( int value);
 int popFront();
 int popBack();
+int knowSize();
+int doNewEl(int k, int val);
 void toFile(char *myfile, char *what_to_do);
 Elem* startE();
 #endif
