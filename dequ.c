@@ -7,7 +7,7 @@
 //Elem *p;
 
 
-int isEmpty(){
+int isEmpty(Deq *d){
     return d->BegL == NULL;
 }
 
@@ -16,13 +16,13 @@ void makeDeq(Deq *d){
     d->EndL = NULL;
 }
 
-void pushFront(int value){
+void pushFront(Deq *d, int value){
     Elem *p = (Elem *)malloc(sizeof(Elem));
     p->inf = value;
     p->prev = NULL;
     p->next = d->BegL;
 
-    if (isEmpty()){
+    if (isEmpty(d)){
         d->EndL=p;
     }
     else{
@@ -31,23 +31,23 @@ void pushFront(int value){
     d->BegL= p;
 }
 
-void pushBack( int value){
+void pushBack(Deq *d, int value){
     Elem *p = (Elem *)malloc(sizeof(Elem));
     p->inf = value;
     p-> next = NULL;
     p-> prev = d->EndL;
 
-    if (isEmpty()){
+    if (isEmpty(d)){
         d->BegL = p;
     }
     else{
-        EndL->next = p;
+        d->EndL->next = p;
     }
     d->EndL = p;
 }
 
-int popFront(){
-    if (isEmpty()){
+int popFront(Deq *d){
+    if (isEmpty(d)){
         return -1; // поменять на мин отриц число, потому что ошибка
     }
     Elem *p = d->BegL;
@@ -63,8 +63,8 @@ int popFront(){
     return value;
 }
 
-int popBack(){
-    if (isEmpty()){
+int popBack(Deq *d){
+    if (isEmpty(d)){
         return -1; // same as выше
     }
     Elem *p = d->EndL;
@@ -90,36 +90,39 @@ int popBack(){
 //     return n;
 // }
 
-int getEl(int k){
-
-    int n=knowSize();
-    int val=0;
-    for (int i=0; i<n; i++){
-        int p= popFront();
-        if (i==k){
-            val= p;
-        }
-        pushBack(p);
+int getEl(Deq *d, int k){
+    if (isEmpty(d)){
+        return 0;
     }
-    return val;
-}
+    int val = 0;
 
-int doNewEl(int k, int val){
-    int n= knowSize();
-    for (int i=0; i<n; i++){
-        int p = popFront();
-        if (i==k){
-            pushBack(val);
-        }
-        else{
-            pushBack(p);
-        }
-        //pushBack(popFront());
+    for (int i=0; i<=k; i++){
+        val = popFront(d);
+        pushBack(d, val);
+    }
+
+    for (int i=0; i<=k; i++){
+        int zn=popBack(d);
+        pushFront(d, zn);
     }
 }
 
+// int doNewEl(int k, int val){
+//     int n= knowSize();
+//     for (int i=0; i<n; i++){
+//         int p = popFront();
+//         if (i==k){
+//             pushBack(val);
+//         }
+//         else{
+//             pushBack(p);
+//         }
+//         //pushBack(popFront());
+//     }
+// }
 
-void toFile(char *myfile, char *what_to_do){
+
+void toFile(Deq *d, char *myfile, char *what_to_do){
     FILE *fp= fopen(myfile, what_to_do);
 
     if (fp == NULL){

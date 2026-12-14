@@ -6,7 +6,7 @@
 #include "sorts.h"
 
 int go_on_or_end();
-int vvod();
+int vvod(Deq *d);
 
 int main(int argc, char *argv[]){
     SetConsoleCP(65001);
@@ -15,15 +15,16 @@ int main(int argc, char *argv[]){
         printf("Ввели неправильно\n");
         return 1;
     }
+    Deq dq;
+    makeDeq(&dq);
     while (1){
-        Deq d;
-        makeDeq(&d);
+
         printf("Введите числа для дека:\n");
-        vvod();
-        toFile(argv[1], "w");
-        //bubbleSort();
-        heapSort();
-        toFile(argv[1], "a");
+        vvod(&dq);
+        toFile(&dq, argv[1], "w");
+        bubbleSort(&dq);
+        //heapSort();
+        toFile(&dq, argv[1], "a");
 
         int prod = go_on_or_end();
         if (prod == 0){
@@ -37,7 +38,7 @@ int go_on_or_end(){
     printf("Если Вы хотите ввести числа заново, введите 1,\nесли хотите завершить программу, введите 0 либо что-то другое\n");
         int prod;
         int right_or_not= scanf("%d", &prod);
-        if (right_or_not == 0){
+        if (right_or_not == 1){
             scanf("%*[^\n]");
             scanf("%*c");
             return 0;
@@ -52,7 +53,7 @@ int go_on_or_end(){
         }
 }
 
-int vvod(){
+int vvod(Deq *d){
     int k=0;
     int now=0;
     char nex;
@@ -66,7 +67,7 @@ int vvod(){
             break;
         }
 
-        pushBack(now);
+        pushBack(d, now);
         k++;
 
         if (nex =='\n' || res == 1){

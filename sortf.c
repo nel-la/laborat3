@@ -1,54 +1,64 @@
 #include <stdio.h>
+#include <limits.h>
 #include "dequ.h"
 #include "sortf.h"
 #include "sorts.h"
 
+
 // сортировка пузырьком
 
 
-void bubbleSort(){
-
-    int n=0;
-    Elem *start = startE();
-    Elem *p =start;
-    while (p!=NULL){
-        n++;
-        p= p->next;
-    }
-    if (n<=1){
+void bubbleSort(Deq *d){
+    int done=1;
+    if (isEmpty(d)){
         return;
     }
+    pushBack(d, INT_MAX);
+    while (done){
+        int i=0;
+        done = 0;
+        while (1){
+            int a;
+            int b;
+            int k=0;
+            while(k<i){
+                int x= popFront(d);
+                pushBack(d, x);
+                k++;
+            }
+            a=popFront(d);
+            b=popFront(d);
 
-    for (int i=0; i<n-1; i++){
-        int ndone=0;
-        int a= popFront();
-        int b = popFront();
-        int bub;
+            if (b==INT_MAX){
+                pushFront(d, b);
+                pushFront(d, a);
+                k=0;
+                while(k<i){
+                    int x=popBack(d);
+                    pushFront(d, x);
+                    k++;
+                }
+                break;
+            }
 
-        if (a>b){
-            pushBack(b);
-            bub=a;
-            ndone=1;
-        }
-        else{
-            pushBack(a);
-            bub = b;
-        }
-
-        for (int j=0; j<n-2; j++){
-            int next=popFront();
-            if (bub>next){
-                pushBack(next);
-                ndone=1;
+            if (a>b){
+                pushFront(d, a);
+                pushFront(d, b);
+                done = 1;
             }
             else{
-                pushBack(bub);
-                bub = next;
+                pushFront(d, b);
+                pushFront(d, a);
             }
-        }
-        pushBack(bub);
-        if (ndone==0){
-            break;
+
+            k=0;
+            while (k<i){
+                int x=popBack(d);
+                pushFront(d, x);
+                k++;
+            }
+            i++;
         }
     }
+    popBack(d);
 }
