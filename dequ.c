@@ -2,56 +2,62 @@
 #include <stdlib.h>
 #include "dequ.h"
 
-Elem *BegL= NULL;
-Elem *EndL = NULL;
+// Elem *BegL= NULL;
+// Elem *EndL = NULL;
 //Elem *p;
 
+
 int isEmpty(){
-    return BegL == NULL;
+    return d->BegL == NULL;
+}
+
+void makeDeq(Deq *d){
+    d->BegL = NULL;
+    d->EndL = NULL;
 }
 
 void pushFront(int value){
     Elem *p = (Elem *)malloc(sizeof(Elem));
     p->inf = value;
     p->prev = NULL;
-    p->next = BegL;
+    p->next = d->BegL;
 
     if (isEmpty()){
-        EndL=p;
+        d->EndL=p;
     }
     else{
-        BegL->prev = p;
+        d->BegL->prev = p;
     }
-    BegL= p;
+    d->BegL= p;
 }
 
 void pushBack( int value){
     Elem *p = (Elem *)malloc(sizeof(Elem));
     p->inf = value;
     p-> next = NULL;
-    p-> prev = EndL;
+    p-> prev = d->EndL;
 
     if (isEmpty()){
-        BegL = p;
+        d->BegL = p;
     }
     else{
         EndL->next = p;
     }
-    EndL = p;
+    d->EndL = p;
 }
 
 int popFront(){
     if (isEmpty()){
         return -1; // поменять на мин отриц число, потому что ошибка
     }
-    Elem *p = BegL;
+    Elem *p = d->BegL;
     int value = p->inf;
-    BegL = p->next;
-    if (BegL !=NULL){
-        BegL->prev= NULL;
+    d->BegL = p->next;
+    if (d->BegL !=NULL){
+        d->BegL->prev= NULL;
     }
     else{
-        EndL = NULL;
+        d->EndL = NULL;
     }
     free(p);
     return value;
@@ -61,29 +67,31 @@ int popBack(){
     if (isEmpty()){
         return -1; // same as выше
     }
-    Elem *p = EndL;
+    Elem *p = d->EndL;
     int value = p->inf;
-    EndL= p->prev;
-    if (EndL!=NULL){
-        EndL->next = NULL;
+    d->EndL= p->prev;
+    if (d->EndL!=NULL){
+        d->EndL->next = NULL;
     } else{
-        BegL = NULL;
+        d->BegL = NULL;
     }
     free(p);
     return value;
 }
 
-int knowSize(){
-    int n = 0;
-    Elem *p= BegL;
-    while (p!=NULL){
-        n++;
-        p=p->next;
-    }
-    return n;
-}
+// int getSize(){
+// int knowSize(){ // no
+//     int n = 0;
+//     Elem *p= BegL;
+//     while (p!=NULL){
+//         n++;
+//         p=p->next;
+//     }
+//     return n;
+// }
 
 int getEl(int k){
+
     int n=knowSize();
     int val=0;
     for (int i=0; i<n; i++){
@@ -119,7 +127,7 @@ void toFile(char *myfile, char *what_to_do){
         return;
     }
 
-    Elem *p=BegL;
+    Elem *p=d->BegL;
     while (p!= NULL){
         fprintf(fp, "%d ", p->inf);
         p = p->next;
@@ -139,6 +147,6 @@ void toFile(char *myfile, char *what_to_do){
     //}
 }
 
-Elem* startE(){
-    return BegL;
-}
+// Elem* startE(){
+//     return d->BegL;
+// }

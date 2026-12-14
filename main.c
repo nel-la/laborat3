@@ -16,6 +16,8 @@ int main(int argc, char *argv[]){
         return 1;
     }
     while (1){
+        Deq d;
+        makeDeq(&d);
         printf("Введите числа для дека:\n");
         vvod();
         toFile(argv[1], "w");
