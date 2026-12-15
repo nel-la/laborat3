@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <limits.h>
+#include <string.h>
 #include "dequ.h"
 
 
@@ -95,18 +96,21 @@ int getEl(Deq *d, int k){
 
 void toFile(Deq *d, char *myfile, char *what_to_do){
     FILE *fp= fopen(myfile, what_to_do);
-
+    Deq dvr;
+    makeDeq(&dvr);
     if (fp == NULL){
         printf("Файл не открывается\n");
         return;
     }
-
-    Elem *p=d->BegL;
-    while (p!= NULL){
-        fprintf(fp, "%d ", p->inf);
-        p = p->next;
+    while (!isEmpty(d)){
+        int x=popFront(d);
+        fprintf(fp, "%d ", x);
+        pushBack(&dvr, x);
     }
-    
+    while (!isEmpty(&dvr)){
+        int x=popFront(&dvr);
+        pushBack(d, x);
+    }
     fprintf(fp, "\n");
     
     if (ferror(fp)){
