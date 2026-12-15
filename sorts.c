@@ -149,50 +149,34 @@ void TreeSort(Deq *d){
     if (isEmpty(d)){
         return;
     }
-    pushBack(d, INT_MAX);
-    int lastP= -1;
+    int lastP= 0;
     int i=0;
-    int k;
     int x;
-    Deq d3;
+    Deq d2, d3;
+    makeDeq(&d2);
     makeDeq(&d3);
-    while (1){
-        int leftCh= 2*i+1;
-        int foundIntMax =0;
-        int exists=0;
-        for (k=0; k<leftCh; k++){
-            if (isEmpty(d)){
-                foundIntMax = 1;
-                break;
-            }
-            x=popFront(d);
-            if (x==INT_MAX){
-                pushFront(d, x);
-                foundIntMax = 1;
-                break;
-            }
-            pushBack(&d3, x);
-        }
 
-        if (!foundIntMax){
-            x=popFront(d);
-            if (x!=INT_MAX){
-                exists=1;
-            }
-            pushFront(d, x);
-        }
-
-        while (!isEmpty(&d3)){
-            x=popBack(&d3);
-            pushFront(d, x);
-        }
-        if (!exists){
+    while (!isEmpty(d)){
+        x= popFront(d);
+        pushBack(&d2, x);
+        lastP++;
+        if(isEmpty(d)){
             break;
         }
-        lastP=i;
-        i++;
-        
+        x = popBack(d);
+        pushBack(&d3, x);
+        lastP++;
     }
+    lastP/=2-1;
+    while (!isEmpty(&d2)){
+        x=popFront(&d2);
+        pushBack(d, x);
+    }
+    while (!isEmpty(&d3)){
+        x=popBack(&d3);
+        pushBack(d, x);
+    }
+    pushBack(d, INT_MAX);
 
     for (i=lastP; i>=0; i--){
         TreeRebuild(d, i);
