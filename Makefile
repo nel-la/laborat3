@@ -17,5 +17,5 @@ dequ.o : dequ.c dequ.h
 sortf.o : sortf.c sortf.h
 	gcc -c -o sortf.o sortf.c
 
-sorts.o : sorts.c sorts
+sorts.o : sorts.c sorts.h
 	gcc -c -o sorts.o sorts.c

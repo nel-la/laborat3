@@ -5,7 +5,6 @@
 #include "sortf.h"
 #include "sorts.h"
 
-int go_on_or_end();
 int vvod(Deq *d);
 
 int main(int argc, char *argv[]){
@@ -18,39 +17,34 @@ int main(int argc, char *argv[]){
     Deq dq;
     makeDeq(&dq);
     while (1){
-
+        int prod;
+        int right_or_not;
+        int whichSort;
+        int choseSort;
         printf("Введите числа для дека:\n");
         vvod(&dq);
         toFile(&dq, argv[1], "w");
-        //bubbleSort(&dq);
-        TreeSort(&dq);
+        printf("Выберите сортировку:\nВведите 1, если хотите пузырьковую\nи 0 или что-то другое, если хотите пирамидальную\n");
+        choseSort=scanf("%d", &whichSort);
+        scanf("%*[^\n]");
+        scanf("%*c");
+        if (choseSort==1 && whichSort==1){
+            bubbleSort(&dq);
+        }
+        else{
+            TreeSort(&dq);
+        }
         toFile(&dq, argv[1], "a");
 
-        int prod = go_on_or_end();
-        if (prod == 0){
+        printf("Если Вы хотите ввести числа заново, введите 1,\nесли хотите завершить программу, введите 0 либо что-то другое\n");
+        right_or_not= scanf("%d", &prod);
+        scanf("%*[^\n]");
+        scanf("%*c");
+        if (right_or_not==0 || prod!=1){
             break;
         }
     }
     return 0;
-}
-
-int go_on_or_end(){
-    printf("Если Вы хотите ввести числа заново, введите 1,\nесли хотите завершить программу, введите 0 либо что-то другое\n");
-        int prod;
-        int right_or_not= scanf("%d", &prod);
-        if (right_or_not == 1){
-            scanf("%*[^\n]");
-            scanf("%*c");
-            return 0;
-        }
-
-
-        if (prod!=1){
-            return 0;
-        }
-        else{
-            return 1;
-        }
 }
 
 int vvod(Deq *d){
@@ -62,7 +56,7 @@ int vvod(Deq *d){
         int res= scanf("%d%c", &now, &nex);
 
         if (res==0){
-            scanf("%*[^n]");
+            scanf("%*[^\n]");
             scanf("%*c");
             break;
         }

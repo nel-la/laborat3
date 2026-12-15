@@ -1,10 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <limits.h>
 #include "dequ.h"
-
-// Elem *BegL= NULL;
-// Elem *EndL = NULL;
-//Elem *p;
 
 
 int isEmpty(Deq *d){
@@ -48,7 +45,7 @@ void pushBack(Deq *d, int value){
 
 int popFront(Deq *d){
     if (isEmpty(d)){
-        return -1; // поменять на мин отриц число, потому что ошибка
+        return INT_MIN;
     }
     Elem *p = d->BegL;
     int value = p->inf;
@@ -65,7 +62,7 @@ int popFront(Deq *d){
 
 int popBack(Deq *d){
     if (isEmpty(d)){
-        return -1; // same as выше
+        return INT_MIN;
     }
     Elem *p = d->EndL;
     int value = p->inf;
@@ -78,17 +75,6 @@ int popBack(Deq *d){
     free(p);
     return value;
 }
-
-// int getSize(){
-// int knowSize(){ // no
-//     int n = 0;
-//     Elem *p= BegL;
-//     while (p!=NULL){
-//         n++;
-//         p=p->next;
-//     }
-//     return n;
-// }
 
 int getEl(Deq *d, int k){
     if (isEmpty(d)){
@@ -106,21 +92,6 @@ int getEl(Deq *d, int k){
         pushFront(d, zn);
     }
 }
-
-// int doNewEl(int k, int val){
-//     int n= knowSize();
-//     for (int i=0; i<n; i++){
-//         int p = popFront();
-//         if (i==k){
-//             pushBack(val);
-//         }
-//         else{
-//             pushBack(p);
-//         }
-//         //pushBack(popFront());
-//     }
-// }
-
 
 void toFile(Deq *d, char *myfile, char *what_to_do){
     FILE *fp= fopen(myfile, what_to_do);
@@ -145,11 +116,4 @@ void toFile(Deq *d, char *myfile, char *what_to_do){
     if (fclose(fp)!=0){
         printf("Ошибка!\n");
     }
-    //else{
-    //    printf("Всё записалось в файл\n");
-    //}
 }
-
-// Elem* startE(){
-//     return d->BegL;
-// }
