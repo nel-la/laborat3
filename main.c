@@ -23,7 +23,7 @@ int main(int argc, char *argv[]){
         vvod(&dq);
         toFile(&dq, argv[1], "w");
         bubbleSort(&dq);
-        //heapSort();
+        //heapSort(&dq);
         toFile(&dq, argv[1], "a");
 
         int prod = go_on_or_end();
