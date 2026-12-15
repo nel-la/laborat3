@@ -23,7 +23,7 @@ void TreeRebuild(Deq *d, int r){
 
         if (x==INT_MAX){
             pushFront(d, x);
-            while(!=isEmpty(&d1)){
+            while(!isEmpty(&d1)){
                 x=popBack(&d1);
                 pushFront(d, x);
             }
@@ -150,48 +150,77 @@ void TreeSort(Deq *d){
         return;
     }
     pushBack(d, INT_MAX);
-    
+    int lastP= -1;
+    int i=0;
+    int k;
+    int x;
+    Deq d3;
+    makeDeq(&d3);
+    while (1){
+        int leftCh= 2*i+1;
+        int foundIntMax =0;
+        int exists=0;
+        for (k=0; k<leftCh; k++){
+            if (isEmpty(d)){
+                foundIntMax = 1;
+                break;
+            }
+            x=popFront(d);
+            if (x==INT_MAX){
+                pushFront(d, x);
+                foundIntMax = 1;
+                break;
+            }
+            pushBack(&d3, x);
+        }
+
+        if (!foundIntMax){
+            x=popFront(d);
+            if (x!=INT_MAX){
+                exists=1;
+            }
+            pushFront(d, x);
+        }
+
+        while (!isEmpty(&d3)){
+            x=popBack(&d3);
+            pushFront(d, x);
+        }
+        if (!exists){
+            break;
+        }
+        lastP=i;
+        i++;
+        
+    }
+
+    for (i=lastP; i>=0; i--){
+        TreeRebuild(d, i);
+    }
+
+    while (1){
+        int top=popFront(d);
+        int lastIntMax;
+        int last;
+        if (top==INT_MAX){
+            pushFront(d, top);
+            break;
+        }
+        pushFront(&d3, top);
+        lastIntMax= popBack(d);
+        if (isEmpty(d)){
+            break;
+        }
+        last =popBack(d);
+        pushFront(d, last);
+        pushBack(d, lastIntMax);
+        TreeRebuild(d, 0);
+    }
+    if (!isEmpty(d)){
+        x=popFront(d);
+    }
+    while (!isEmpty(&d3)){
+        x=popFront(&d3);
+        pushBack(d, x);
+    }   
 }
-
-// void TreeRebuild(int r, int q){
-//     int v=getEl(r);
-//     int i=r;
-//     int j=2*i +1;
-//     int pp=0;
-
-//     while(j<=q && pp==0){
-//         if (j<q){
-//             if (getEl(j)<getEl(j+1)){
-//                 j++;
-//             }
-//         }
-//         if (v>=getEl(j)){
-//             pp=1;
-//         }
-//         else{
-//             doNewEl(i, getEl(j));
-//             i=j;
-//             j=2*i+1;
-//         }
-//     }
-//     doNewEl(i, v);
-// }
-
-// void TreeSort(){
-//     //int n= knowSize();
-//     if (n<=1){
-//         return;
-//     }
-//     for (int i= n/2 -1; i>=0; i--){
-//         TreeRebuild(i, n-1);
-//     }
-
-//     for (int i=n-1; i>0; i--){
-//         int root=getEl(0);
-//         int last=getEl(i);
-//         doNewEl(0, last);
-//         doNewEl(i, root);
-//         TreeRebuild(0, i-1);
-
-//     }
-// }

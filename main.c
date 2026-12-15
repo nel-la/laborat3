@@ -22,8 +22,8 @@ int main(int argc, char *argv[]){
         printf("Введите числа для дека:\n");
         vvod(&dq);
         toFile(&dq, argv[1], "w");
-        bubbleSort(&dq);
-        //heapSort(&dq);
+        //bubbleSort(&dq);
+        TreeSort(&dq);
         toFile(&dq, argv[1], "a");
 
         int prod = go_on_or_end();
