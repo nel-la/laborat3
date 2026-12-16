@@ -1,7 +1,7 @@
 #ifndef SORTS_H
 #define SORTS_H
 
-void TreeRebuild(Deq *d, int r);
+void bubbleSort(Deq *d);
 void TreeSort(Deq *d);
 
 #endif

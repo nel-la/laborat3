@@ -1,8 +1,6 @@
 #include <stdio.h>
 #include<Windows.h>
-
 #include "dequ.h"
-#include "sortf.h"
 #include "sorts.h"
 
 int vvod(Deq *d);

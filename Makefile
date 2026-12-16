@@ -14,8 +14,5 @@ main.o : main.c dequ.h sortf.h sorts.h
 dequ.o : dequ.c dequ.h
 	gcc -c -o dequ.o dequ.c
 
-sortf.o : sortf.c sortf.h
-	gcc -c -o sortf.o sortf.c
-
 sorts.o : sorts.c sorts.h
 	gcc -c -o sorts.o sorts.c

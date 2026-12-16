@@ -61,9 +61,6 @@ int popFront(Deq *d){
 }
 
 int popBack(Deq *d){
-    if (isEmpty(d)){
-        return INT_MIN;
-    }
     Elem *p = d->EndL;
     int value = p->inf;
     d->EndL= p->prev;
@@ -93,8 +90,8 @@ int getEl(Deq *d, int k){
     }
 }
 
-void toFile(Deq *d, char *myfile, char *what_to_do){
-    FILE *fp= fopen(myfile, what_to_do);
+void toFile(Deq *d, char *myfile, char *Mode){
+    FILE *fp= fopen(myfile, Mode);
     Deq dvr;
     makeDeq(&dvr);
     if (fp == NULL){

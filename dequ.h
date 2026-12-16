@@ -11,6 +11,7 @@ typedef struct deq{
     Elem *EndL;
 } Deq;
 
+
 int isEmpty(Deq *d);
 void makeDeq(Deq *d);
 void pushFront(Deq *d, int value);
@@ -20,6 +21,6 @@ int popBack(Deq *d);
 //int knowSize();
 int getEl(Deq *d, int k);
 // int doNewEl(int k, int val);
-void toFile(Deq *d, char *myfile, char *what_to_do);
+void toFile(Deq *d, char *myfile, char *Mode);
 // Elem* startE();
 #endif
