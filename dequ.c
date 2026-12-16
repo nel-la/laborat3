@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <limits.h>
 #include "dequ.h"
+#define MAXLENINT 12;
 
 
 int isEmpty(Deq *d){
@@ -116,3 +117,38 @@ void toFile(Deq *d, char *myfile, char *Mode){
         printf("Ошибка!\n");
     }
 }
+
+void toStr(Deq *d, char *ss){
+    int x;
+    int x1;
+    Deq dd;
+    char s1[12];
+    char simb;
+    int len=0;
+    int otr=0;
+    ss="\n";
+    makeDeq(&dd);
+    while (!isEmpty(d)){
+        x=popFront(d);
+        x1=x;
+        if (x1<0){
+            otr=1;
+            x1*=(-1);
+        }
+        while (x1>0){
+            
+        }
+        
+        
+
+        pushBack(&dd, x);
+    }
+
+    while (!isEmpty(&dd)){
+        x=popBack(&dd);
+        pushFront(d, x);
+    }
+    
+    
+}
+

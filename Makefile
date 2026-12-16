@@ -5,10 +5,10 @@ all : laborat3
 clean : 
 	del /Q laborat3.exe *.o
 
-laborat3 : main.o dequ.o sortf.o sorts.o
-	gcc -o laborat3 main.o dequ.o sortf.o sorts.o
+laborat3 : main.o dequ.o sorts.o
+	gcc -o laborat3 main.o dequ.o sorts.o
 
-main.o : main.c dequ.h sortf.h sorts.h
+main.o : main.c dequ.h sorts.h
 	gcc -c -o main.o main.c
 
 dequ.o : dequ.c dequ.h

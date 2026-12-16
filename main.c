@@ -2,6 +2,7 @@
 #include<Windows.h>
 #include "dequ.h"
 #include "sorts.h"
+#define MAXLENSTR 12000
 
 int vvod(Deq *d);
 
@@ -12,17 +13,44 @@ int main(int argc, char *argv[]){
     int right_or_not;
     int whichSort;
     int choseSort;
+    int isPred=0;
+    char *prevInput=NULL;
+    char *prevSorted;
+    char *filename;
     if (argc !=2 &&  argc != 3){
         printf("Ввели неправильно\n");
         return 1;
     }
-    else if (argc == 2){}
+    else if (argc == 2){
+        filename==argv[1];
+    }
+    else{
+        if (strcmp(argv[1], "--file")){
+            filename = argv[2];
+            isPred=1;
+        }
+        else{
+            printf("Ввели неправильно\n");
+            return 1;
+        }
+    }
     Deq dq;
     makeDeq(&dq);
     while (1){
+        // if (*prevInput==NULL){
+        //     printf("Невозможно вывести предудущий дек\n");
+        // }
+        else if (isPred==1){
+            //printf("Предыдущий введённый дек:\n%s\n", prevInput);
+            //printf("Предыдущий отсортированный дек:\n%s\n", prevSorted);
+        }
+
         printf("Введите числа для дека:\n");
         vvod(&dq);
-        toFile(&dq, argv[1], "w");
+
+        //prevInput = toStr(&dq);
+
+        toFile(&dq, *filename, "w");
         printf("Выберите сортировку:\nВведите 1, если хотите пузырьковую\nи 0 или что-то другое, если хотите пирамидальную\n");
         choseSort=scanf("%d", &whichSort);
         scanf("%*[^\n]");
@@ -33,8 +61,11 @@ int main(int argc, char *argv[]){
         else{
             TreeSort(&dq);
         }
-        toFile(&dq, argv[1], "a");
 
+        prevSorted = toStr(&dq);
+
+        toFile(&dq, *filename, "a");
+        printf("Отсортированный дек:\n%s\n", prevSorted);
         printf("Если Вы хотите ввести числа заново, введите 1,\nесли хотите завершить программу, введите 0 либо что-то другое\n");
         right_or_not= scanf("%d", &prod);
         scanf("%*[^\n]");
