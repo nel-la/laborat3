@@ -1,7 +1,7 @@
 #include <stdio.h>
+#include <limits.h>
 #include "dequ.h"
 #include "sorts.h"
-#include <limits.h>
 
 // пирамидальная сортировка
 
@@ -19,7 +19,6 @@ void TreeRebuild(Deq *d, int r){
             return;
         }
         x=popFront(d);
-
 
         if (x==INT_MAX){
             pushFront(d, x);
@@ -146,13 +145,14 @@ void TreeRebuild(Deq *d, int r){
 
 
 void TreeSort(Deq *d){
-    if (isEmpty(d)){
-        return;
-    }
     int lastP= 0;
     int i=0;
     int x;
     Deq d2, d3;
+
+    if (isEmpty(d)){
+        return;
+    }
     makeDeq(&d2);
     makeDeq(&d3);
 
@@ -167,7 +167,7 @@ void TreeSort(Deq *d){
         pushBack(&d3, x);
         lastP++;
     }
-    lastP/=2-1;
+    lastP=lastP/2-1;
     while (!isEmpty(&d2)){
         x=popFront(&d2);
         pushBack(d, x);
@@ -184,20 +184,19 @@ void TreeSort(Deq *d){
 
     while (1){
         int top=popFront(d);
-        int lastIntMax;
         int last;
         if (top==INT_MAX){
             pushFront(d, top);
             break;
         }
         pushFront(&d3, top);
-        lastIntMax= popBack(d);
+        popBack(d);
         if (isEmpty(d)){
             break;
         }
         last =popBack(d);
         pushFront(d, last);
-        pushBack(d, lastIntMax);
+        pushBack(d, INT_MAX);
         TreeRebuild(d, 0);
     }
     if (!isEmpty(d)){

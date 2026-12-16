@@ -2,7 +2,6 @@
 #include <limits.h>
 #include "dequ.h"
 #include "sortf.h"
-#include "sorts.h"
 
 
 // сортировка пузырьком
