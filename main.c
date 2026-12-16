@@ -8,17 +8,18 @@ int vvod(Deq *d);
 int main(int argc, char *argv[]){
     SetConsoleCP(65001);
     SetConsoleOutputCP(65001);
-    if (argc !=2){
+    int prod;
+    int right_or_not;
+    int whichSort;
+    int choseSort;
+    if (argc !=2 &&  argc != 3){
         printf("Ввели неправильно\n");
         return 1;
     }
+    else if (argc == 2){}
     Deq dq;
     makeDeq(&dq);
     while (1){
-        int prod;
-        int right_or_not;
-        int whichSort;
-        int choseSort;
         printf("Введите числа для дека:\n");
         vvod(&dq);
         toFile(&dq, argv[1], "w");
@@ -48,14 +49,18 @@ int main(int argc, char *argv[]){
 int vvod(Deq *d){
     int k=0;
     int now=0;
+    int res;
     char nex;
 
     while (1){
-        int res= scanf("%d%c", &now, &nex);
+        res= scanf("%d%c", &now, &nex);
 
         if (res==0){
             scanf("%*[^\n]");
             scanf("%*c");
+            break;
+        }
+        if (now==INT_MAX){
             break;
         }
 

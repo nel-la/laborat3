@@ -44,9 +44,6 @@ void pushBack(Deq *d, int value){
 }
 
 int popFront(Deq *d){
-    if (isEmpty(d)){
-        return INT_MIN;
-    }
     Elem *p = d->BegL;
     int value = p->inf;
     d->BegL = p->next;
@@ -74,6 +71,7 @@ int popBack(Deq *d){
 }
 
 int getEl(Deq *d, int k){
+    int zn;
     if (isEmpty(d)){
         return 0;
     }
@@ -85,12 +83,13 @@ int getEl(Deq *d, int k){
     }
 
     for (int i=0; i<=k; i++){
-        int zn=popBack(d);
+        popBack(d);
         pushFront(d, zn);
     }
 }
 
 void toFile(Deq *d, char *myfile, char *Mode){
+    int x;
     FILE *fp= fopen(myfile, Mode);
     Deq dvr;
     makeDeq(&dvr);
@@ -99,12 +98,12 @@ void toFile(Deq *d, char *myfile, char *Mode){
         return;
     }
     while (!isEmpty(d)){
-        int x=popFront(d);
+        x=popFront(d);
         fprintf(fp, "%d ", x);
         pushBack(&dvr, x);
     }
     while (!isEmpty(&dvr)){
-        int x=popFront(&dvr);
+        x=popFront(&dvr);
         pushBack(d, x);
     }
     fprintf(fp, "\n");
