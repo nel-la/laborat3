@@ -14,13 +14,12 @@ typedef struct deq{
 
 int isEmpty(Deq *d);
 void makeDeq(Deq *d);
+void clearDeq(Deq *d);
 void pushFront(Deq *d, int value);
 void pushBack(Deq *d, int value);
 int popFront(Deq *d);
 int popBack(Deq *d);
-//int knowSize();
-int getEl(Deq *d, int k);
-// int doNewEl(int k, int val);
+int setEl(Deq *d, int ind, int newVal);
 void toFile(Deq *d, char *myfile, char *Mode);
-// Elem* startE();
+char* toStr(Deq *d);
 #endif

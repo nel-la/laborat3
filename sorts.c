@@ -10,8 +10,9 @@ void bubbleSort(Deq *d){
     int done=1;
     int i;
     int a;
+    int x;
     int b;
-    int k;
+    int k;// todo: fix naming
     if (isEmpty(d)){
         return;
     }
@@ -22,7 +23,7 @@ void bubbleSort(Deq *d){
         while (1){
             k=0;
             while(k<i){
-                int x= popFront(d);
+                x= popFront(d);
                 pushBack(d, x);
                 k++;
             }
@@ -68,6 +69,7 @@ void bubbleSort(Deq *d){
 
 
 void TreeRebuild(Deq *d, int r){
+    // todo: naming, INT_MAX as FLAG, loop reduce
     int v, i, j, pp, k, x;
     int left;
     int right;
@@ -114,7 +116,6 @@ void TreeRebuild(Deq *d, int r){
     j= 2*i+1;
     pp=0;
     while(pp==0){
-        left= INT_MAX;
         for (k=0; k<j; k++){
             if (isEmpty(d)){
                 break;
@@ -154,7 +155,6 @@ void TreeRebuild(Deq *d, int r){
             }
             break;
         }
-        right= INT_MAX;
         if (!isEmpty(d)){
             x=popFront(d);
             right = x;

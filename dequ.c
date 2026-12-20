@@ -2,7 +2,8 @@
 #include <stdlib.h>
 #include <limits.h>
 #include "dequ.h"
-#define MAXLENINT 12;
+#define MAXLENINT 13
+//#define 
 
 
 int isEmpty(Deq *d){
@@ -12,6 +13,14 @@ int isEmpty(Deq *d){
 void makeDeq(Deq *d){
     d->BegL = NULL;
     d->EndL = NULL;
+}
+
+
+void clearDeq(Deq *d){
+    while (!isEmpty(d)){
+        popFront(d);
+    }
+    makeDeq(d); 
 }
 
 void pushFront(Deq *d, int value){
@@ -71,23 +80,54 @@ int popBack(Deq *d){
     return value;
 }
 
-int getEl(Deq *d, int k){
-    int zn;
+// int getEl(Deq *d, int k){
+//     int zn;
+//     if (isEmpty(d)){
+//         return 0;
+//     }
+//     int val = 0;
+
+//     for (int i=0; i<=k; i++){
+//         val = popFront(d);
+//         pushBack(d, val);
+//     }
+
+//     for (int i=0; i<=k; i++){
+//         popBack(d);
+//         pushFront(d, zn);
+//     }
+// }
+
+int setEl(Deq *d, int ind, int newVal){
+    int i=0;
+    int tempRemov;
     if (isEmpty(d)){
-        return 0;
+        return 1; // ош
     }
-    int val = 0;
-
-    for (int i=0; i<=k; i++){
-        val = popFront(d);
-        pushBack(d, val);
+    while (i<ind && !isEmpty(d)){
+        tempRemov=popFront(d);
+        pushBack(d, tempRemov);
+        i++;
     }
-
-    for (int i=0; i<=k; i++){
-        popBack(d);
-        pushFront(d, zn);
+    if (i<ind || isEmpty(d)){
+        while ((i>0)){
+            tempRemov=popBack(d);
+            pushFront(d, tempRemov);
+            i--;
+        }
+        return 1;
     }
+    popFront(d);
+    pushFront(d, newVal);
+    while (i>0){
+        tempRemov=popBack(d);
+        pushFront(d, tempRemov);
+        i--;
+    }
+    return 0;
 }
+
+
 
 void toFile(Deq *d, char *myfile, char *Mode){
     int x;
@@ -118,36 +158,90 @@ void toFile(Deq *d, char *myfile, char *Mode){
     }
 }
 
-void toStr(Deq *d, char *ss){
-    int x;
-    int x1;
-    Deq dd;
-    char s1[12];
-    char simb;
-    int len=0;
-    int otr=0;
-    ss="\n";
-    makeDeq(&dd);
+// void putNumb(int absVal, char *outStr, int *pos){
+//     if (absVal >=10){
+//         putNumb(absVal/10, outStr, pos);
+//     }
+//     outStr[(*pos)++]=(char)('0'+ (absVal%10));
+// }
+
+char* toStr(Deq *d){
+    Deq tempD;
+    int val;
+    int absVal;
+    int isNegative=0;
+    int maxLen=16;
+    int newMaxLen;
+    int lenNow=0;
+//
+    int tempVal;
+    int numLen;
+    //char 
+    int i;
+    char *outStr = (char*)malloc(maxLen);
+    char *newStr;
+    char numStr[16];
+    if (outStr==NULL){
+        return NULL;
+    }
+    outStr[0]='\0';
+    makeDeq(&tempD);
+
     while (!isEmpty(d)){
-        x=popFront(d);
-        x1=x;
-        if (x1<0){
-            otr=1;
-            x1*=(-1);
+        val=popFront(d);
+        absVal=val;
+        isNegative = 0;
+        if (absVal<0){
+            isNegative=1;
+            absVal*=(-1);
         }
-        while (x1>0){
+
+        if (lenNow+MAXLENINT>maxLen){
+            newMaxLen = maxLen;
+            while (lenNow+MAXLENINT> newMaxLen){
+                newMaxLen+=MAXLENINT;
+            }
+            newStr = (char*)realloc(outStr, newMaxLen);
+            if (newStr == NULL){
+                pushBack(&tempD, val);
+                while (!isEmpty(&tempD)){
+                    tempVal=popBack(&tempD);
+                    pushFront(d, tempVal);
+                }
+                free(outStr);
+                return NULL;
+            }
+            outStr = newStr;
+            maxLen = newMaxLen;
             
         }
-        
-        
-
-        pushBack(&dd, x);
+        if (isNegative){
+            outStr[lenNow++]='-';
+        }
+        numLen =0;
+        if (absVal==0){
+            numStr[numLen++]='0';
+        }
+        else{
+            while (absVal>0){
+                numStr[numLen++]=(char)('0'+(absVal%10));
+                absVal/=10;
+            }
+            
+        }
+        for (i =numLen-1; i>=0; i--){
+            outStr[lenNow++]=numStr[i];
+        }
+        outStr[lenNow++]= ' ';
+        outStr[lenNow]='\0';
+        pushBack(&tempD, val);       
     }
 
-    while (!isEmpty(&dd)){
-        x=popBack(&dd);
-        pushFront(d, x);
+    while (!isEmpty(&tempD)){
+        val = popBack(&tempD);
+        pushFront(d, val);
     }
+    return outStr;
     
     
 }
