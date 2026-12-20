@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include "dequ.h"
 #include "sorts.h"
+#include "benchmark.h"
 
 int input(Deq *d);//todo: no translit done
 
@@ -21,8 +22,12 @@ int main(int argc, char *argv[]){
     char *filename=NULL;
     char *sortedStr= NULL;
 
+    int doBench=0;
     for (int i=1; i< argc; i++){
-        if (strcmp(argv[i], "--file")==0){
+        if (strcmp(argv[i], "--benchmark")==0){
+            doBench=1;
+        }
+        else if (strcmp(argv[i], "--file")==0){
             if (i+1>= argc){
                 printf("Ошибка! Должно быть имя файла\n");
                 return 1;
@@ -46,6 +51,11 @@ int main(int argc, char *argv[]){
             
         }
 
+    }
+
+    if (doBench){
+        runBenchmark();
+        return 0;
     }
     if (filename ==NULL){
         printf("Ошибка! Не указан файл\n");
