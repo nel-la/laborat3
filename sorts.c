@@ -4,21 +4,21 @@
 #include "sorts.h"
 
 
-void roll(Deq *d, Deq *counter, Deq *savedD, Deq *limDeq);
-void copy(Deq *dFrom, Deq *dTo, Deq *tempD);
-void returnToD (Deq *d, Deq *savedD);
-void setChild(Deq *iDeq, Deq *childDeq, Deq *tempD);
-void TreeRebuild(Deq *d, Deq *rDeq);
+void roll(TDeq *d, TDeq *counterD, TDeq *savedD, TDeq *limDeq);
+void copy(TDeq *dFrom, TDeq *dTo, TDeq *tempD);
+void returnToD (TDeq *d, TDeq *savedD);
+void setChild(TDeq *iDeq, TDeq *childDeq, TDeq *tempD);
+void TreeRebuild(TDeq *d, TDeq *rDeq);
 
 // сортировка пузырьком
 
-void bubbleSort(Deq *d){
-    Deq jCounter;
-    Deq savedD;
-    Deq limDeq;
-    int swapped;
-    int v1, v2;
-    int doneInner;
+void bubbleSort(TDeq *d){
+    TDeq jCounter;
+    TDeq savedD;
+    TDeq limDeq;
+    int bswapped;
+    int nv1, nv2;
+    int bdoneInner;
 
     if (isEmpty(d)){
         return;
@@ -28,43 +28,43 @@ void bubbleSort(Deq *d){
     makeDeq(&limDeq);
 
     do {
-        swapped = 0;
+        bswapped = 0;
         clearDeq(&jCounter);
-        doneInner = 0;
+        bdoneInner = 0;
 
-        while (!doneInner){
+        while (!bdoneInner){
             roll(d, &jCounter, &savedD, &limDeq);
 
             if (isEmpty(d)){
                 returnToD(d, &savedD);
-                doneInner = 1;
+                bdoneInner = 1;
                 break;
             }
 
-            v1 = popFront(d);
+            nv1 = popFront(d);
             if (isEmpty(d)){
-                pushFront(d, v1);
+                pushFront(d, nv1);
                 returnToD(d, &savedD);
-                doneInner = 1;
+                bdoneInner = 1;
                 break;
             }
 
-            v2 = popFront(d);
+            nv2 = popFront(d);
 
-            if (v1 > v2){
-                pushFront(d, v1);
-                pushFront(d, v2);
-                swapped = 1;
+            if (nv1 > nv2){
+                pushFront(d, nv1);
+                pushFront(d, nv2);
+                bswapped = 1;
             } else {
-                pushFront(d, v2);
-                pushFront(d, v1);
+                pushFront(d, nv2);
+                pushFront(d, nv1);
             }
 
             returnToD(d, &savedD);
 
             pushBack(&jCounter, 1);
         }
-    } while (swapped);
+    } while (bswapped);
 
     clearDeq(&jCounter);
     clearDeq(&savedD);
@@ -76,13 +76,13 @@ void bubbleSort(Deq *d){
 
 // пирамидальная сортировка
 
-void TreeSort(Deq *d){
-    int tempVal;
-    int topV;
-    int lastV;
-    Deq frontPartD;
-    Deq workD;
-    Deq zeroPosD;
+void TreeSort(TDeq *d){
+    int ntempVal;
+    int ntopV;
+    int nlastV;
+    TDeq frontPartD;
+    TDeq workD;
+    TDeq zeroPosD;
 
     if (isEmpty(d)){
         return;
@@ -91,45 +91,45 @@ void TreeSort(Deq *d){
     makeDeq(&workD);
 
     while (!isEmpty(d)){
-        tempVal= popFront(d);
-        pushBack(&frontPartD, tempVal);
+        ntempVal= popFront(d);
+        pushBack(&frontPartD, ntempVal);
         if(isEmpty(d)){
             break;
         }
-        tempVal = popBack(d);
-        pushBack(&workD, tempVal);
+        ntempVal = popBack(d);
+        pushBack(&workD, ntempVal);
     }
     while (!isEmpty(&frontPartD)){
-        tempVal=popFront(&frontPartD);
-        pushBack(d, tempVal);
+        ntempVal=popFront(&frontPartD);
+        pushBack(d, ntempVal);
     }
     while (!isEmpty(&workD)){
-        tempVal=popBack(&workD);
-        pushBack(d, tempVal);
+        ntempVal=popBack(&workD);
+        pushBack(d, ntempVal);
         pushFront(&frontPartD, 1);
     }
     while (!isEmpty(&frontPartD)){
-        tempVal=popFront(&frontPartD);
-        pushBack(&workD, tempVal);
+        ntempVal=popFront(&frontPartD);
+        pushBack(&workD, ntempVal);
     }
     while (!isEmpty(&workD)){
-        tempVal=popFront(&workD);
+        ntempVal=popFront(&workD);
         TreeRebuild(d, &workD);
     }
     makeDeq(&zeroPosD);
     while (1){
-        topV=popFront(d);
-        pushFront(&workD, topV);
+        ntopV=popFront(d);
+        pushFront(&workD, ntopV);
         if (isEmpty(d)){
             break;
         }
-        lastV =popBack(d);
-        pushFront(d, lastV);
+        nlastV =popBack(d);
+        pushFront(d, nlastV);
         TreeRebuild(d, &zeroPosD);
     }
     while (!isEmpty(&workD)){
-        tempVal=popFront(&workD);
-        pushBack(d, tempVal);
+        ntempVal=popFront(&workD);
+        pushBack(d, ntempVal);
     }  
     clearDeq(&frontPartD);
     clearDeq(&workD);
@@ -138,55 +138,55 @@ void TreeSort(Deq *d){
 
 
 
-void roll(Deq *d, Deq *counter, Deq *savedD, Deq *limDeq){
-    int tempVal;
-    while (!isEmpty(counter)){
-        tempVal=popFront(counter);
-        pushBack(limDeq, tempVal);
+void roll(TDeq *d, TDeq *counterD, TDeq *savedD, TDeq *limDeq){
+    int ntempVal;
+    while (!isEmpty(counterD)){
+        ntempVal=popFront(counterD);
+        pushBack(limDeq, ntempVal);
         if (isEmpty(d)){
             break;
         }
-        tempVal= popFront(d);
-        pushBack(savedD, tempVal);
+        ntempVal= popFront(d);
+        pushBack(savedD, ntempVal);
     }
     while (!isEmpty(limDeq)){
-        tempVal = popFront(limDeq);
-        pushBack(counter, tempVal);
+        ntempVal = popFront(limDeq);
+        pushBack(counterD, ntempVal);
     }
 }
-void copy(Deq *dFrom, Deq *dTo, Deq *tempD){
-    int tempVal;
+void copy(TDeq *dFrom, TDeq *dTo, TDeq *tempD){
+    int ntempVal;
     while (!isEmpty(dFrom)){
-        tempVal=popFront(dFrom);
-        pushBack(dTo, tempVal);
-        pushBack(tempD, tempVal);
+        ntempVal=popFront(dFrom);
+        pushBack(dTo, ntempVal);
+        pushBack(tempD, ntempVal);
     }
     while (!isEmpty(tempD)){
-        tempVal = popFront(tempD);
-        pushBack(dFrom, tempVal);
+        ntempVal = popFront(tempD);
+        pushBack(dFrom, ntempVal);
     }
 }
 
-void returnToD (Deq *d, Deq *savedD){
-    int tempVal;
+void returnToD (TDeq *d, TDeq *savedD){
+    int ntempVal;
     while (!isEmpty(savedD)){
-        tempVal=popBack(savedD);
-        pushFront(d, tempVal);
+        ntempVal=popBack(savedD);
+        pushFront(d, ntempVal);
     }
 }
 
-void setChild(Deq *iDeq, Deq *childDeq, Deq *tempD){
-    int tempVal;
+void setChild(TDeq *iDeq, TDeq *childDeq, TDeq *tempD){
+    int ntempVal;
     clearDeq(childDeq);
     while (!isEmpty(iDeq)){
-        tempVal = popFront(iDeq);
-        pushBack(tempD, tempVal);
-        pushBack(childDeq, tempVal);
-        pushBack(childDeq, tempVal);
+        ntempVal = popFront(iDeq);
+        pushBack(tempD, ntempVal);
+        pushBack(childDeq, ntempVal);
+        pushBack(childDeq, ntempVal);
     }
     while (!isEmpty(tempD)){
-        tempVal = popFront(tempD);
-        pushBack(iDeq, tempVal);
+        ntempVal = popFront(tempD);
+        pushBack(iDeq, ntempVal);
     }
     pushBack(childDeq, 1);
     
@@ -194,18 +194,18 @@ void setChild(Deq *iDeq, Deq *childDeq, Deq *tempD){
 
 
 
-void TreeRebuild(Deq *d, Deq *rDeq){
-    int v;
-    int tempVal;
-    int leftVal;
-    int rightVal;
-    int foundPlace;
-    int hasRight;
-    Deq savedD;
-    Deq limDeq;
-    Deq iDeq;
-    Deq childDeq;
-    Deq tempD;
+void TreeRebuild(TDeq *d, TDeq *rDeq){
+    int nv;
+    int ntempVal;
+    int nleftVal;
+    int nrightVal;
+    int bfoundPlace;
+    int bhasRight;
+    TDeq savedD;
+    TDeq limDeq;
+    TDeq iDeq;
+    TDeq childDeq;
+    TDeq tempD;
     makeDeq(&savedD);
     makeDeq(&limDeq);
     makeDeq(&iDeq);
@@ -221,41 +221,41 @@ void TreeRebuild(Deq *d, Deq *rDeq){
         clearDeq(&tempD);
         return;
     }
-    v=popFront(d);
-    pushFront(d, v);
+    nv=popFront(d);
+    pushFront(d, nv);
     returnToD(d, &savedD);
     copy(rDeq, &iDeq, &tempD);
     setChild(&iDeq, &childDeq, &tempD);
-    foundPlace= 0;
-    while (foundPlace == 0){
+    bfoundPlace= 0;
+    while (bfoundPlace == 0){
         roll(d, &childDeq, &savedD, &limDeq);
         if (isEmpty(d)){
             returnToD(d, &savedD);
             break;
         }
-        leftVal = popFront(d);
-        hasRight = 0;
-        rightVal = 0;
+        nleftVal = popFront(d);
+        bhasRight = 0;
+        nrightVal = 0;
         if (!isEmpty(d)){
-            rightVal=popFront(d);
-            hasRight = 1;
-            pushFront(d, rightVal);
+            nrightVal=popFront(d);
+            bhasRight = 1;
+            pushFront(d, nrightVal);
         }
-        pushFront(d, leftVal);
+        pushFront(d, nleftVal);
         returnToD(d, &savedD);
-        if (hasRight && leftVal < rightVal){
+        if (bhasRight && nleftVal < nrightVal){
             pushBack(&childDeq, 1);
-            leftVal = rightVal;
+            nleftVal = nrightVal;
         }
-        if (v>=leftVal){
-            foundPlace = 1;
+        if (nv>=nleftVal){
+            bfoundPlace = 1;
         }
         else{
             roll(d, &iDeq, &savedD, &limDeq);
             if (!isEmpty(d)){
-                tempVal=popFront(d);
+                ntempVal=popFront(d);
             }
-            pushFront(d, leftVal);
+            pushFront(d, nleftVal);
             returnToD(d, &savedD);
             clearDeq(&iDeq);
             copy(&childDeq, &iDeq, &tempD);
@@ -264,9 +264,9 @@ void TreeRebuild(Deq *d, Deq *rDeq){
     }
     roll(d, &iDeq, &savedD, &limDeq);
     if (!isEmpty(d)){
-        tempVal= popFront(d);
+        ntempVal= popFront(d);
     }
-    pushFront(d, v);
+    pushFront(d, nv);
     returnToD(d, &savedD);
     clearDeq(&savedD);
     clearDeq(&limDeq);

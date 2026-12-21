@@ -4,22 +4,22 @@ typedef struct elem{
     int inf;
     struct elem *prev;
     struct elem *next;
-} Elem;
+} TElem;
 
 typedef struct deq{
-    Elem *BegL;
-    Elem *EndL;
-} Deq;
+    TElem *BegL;
+    TElem *EndL;
+} TDeq;
 
 
-int isEmpty(Deq *d);
-void makeDeq(Deq *d);
-void clearDeq(Deq *d);
-void pushFront(Deq *d, int value);
-void pushBack(Deq *d, int value);
-int popFront(Deq *d);
-int popBack(Deq *d);
-int setEl(Deq *d, int ind, int newVal);
-void toFile(Deq *d, char *myfile, char *Mode);
-char* toStr(Deq *d);
+int isEmpty(TDeq *pd);
+void makeDeq(TDeq *pd);
+void clearDeq(TDeq *pd);
+void pushFront(TDeq *pd, int nvalue);
+void pushBack(TDeq *pd, int nvalue);
+int popFront(TDeq *pd);
+int popBack(TDeq *pd);
+int setEl(TDeq *pd, int ind, int newVal);
+void toFile(TDeq *pd, char *szmyfile, char *Mode);
+char* toStr(TDeq *pd);
 #endif

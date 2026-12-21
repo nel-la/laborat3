@@ -14,19 +14,19 @@ double getTime() {
     timespec_get(&ts, TIME_UTC);
     return (double)ts.tv_sec + (double)ts.tv_nsec / 1e9;
 }
-void fillRandom(Deq *d, int n){
-    int val;
+void fillRandom(TDeq *pd, int n){
+    int nval;
     for (int i=0; i<n; i++){
-        val =(int)((((long long)rand()<<15)+rand()) % 1000000);
-        pushBack(d, val);
+        nval =(int)((((long long)rand()<<15)+rand()) % 1000000);
+        pushBack(pd, nval);
     }
 }
 
 void runBenchmark(){
-    int minSize = 5;
-    int maxSize = 50;
-    int step = 3;
-    int repeats = 15;
+    int nminSize = 5;
+    int nmaxSize = 50;
+    int nstep = 3;
+    int nrepeats = 15;
     double bubbleTotal;
     double heapTotal;
     double t0;
@@ -34,7 +34,7 @@ void runBenchmark(){
     int tempVal;
     double timeBub;
     double timeHeap;
-    Deq d0, d1, d2;
+    TDeq d0, d1, d2;
     srand ((unsigned)time(NULL));
     FILE *fp = fopen("sortRes.csv", "w");
     if (!fp){
@@ -44,10 +44,10 @@ void runBenchmark(){
     fprintf(fp, "size,bubble,heap\n");
     fflush(stdout);
 
-    for (int n=minSize; n<=maxSize; n+=step){
+    for (int n=nminSize; n<=nmaxSize; n+=nstep){
         bubbleTotal=0.0;
         heapTotal = 0.0;
-        for (int r=0; r<repeats; r++){
+        for (int r=0; r<nrepeats; r++){
             makeDeq(&d0);
             makeDeq(&d1);
             makeDeq(&d2);
@@ -70,8 +70,8 @@ void runBenchmark(){
             heapTotal+=(t1-t0);
             clearDeq(&d2);
         }
-        timeBub=bubbleTotal/repeats;
-        timeHeap= heapTotal/repeats;
+        timeBub=bubbleTotal/nrepeats;
+        timeHeap= heapTotal/nrepeats;
         fprintf(fp, "%d,%.9f,%.9f\n", n, timeBub, timeHeap);
         fflush(stdout);
     }

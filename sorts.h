@@ -1,7 +1,7 @@
 #ifndef SORTS_H
 #define SORTS_H
 
-void bubbleSort(Deq *d);
-void TreeSort(Deq *d);
+void bubbleSort(TDeq *d);
+void TreeSort(TDeq *d);
 
 #endif

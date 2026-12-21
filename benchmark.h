@@ -5,6 +5,6 @@
 
 void runBenchmark();
 double getTime();
-void fillRandom(Deq *d, int n);
+void fillRandom(TDeq *d, int n);
 
 #endif
