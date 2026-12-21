@@ -13,109 +13,64 @@ void TreeRebuild(Deq *d, Deq *rDeq);
 // сортировка пузырьком
 
 void bubbleSort(Deq *d){
-    int done = 1;
-    int prevVal;
-    int curVal;
-    int tempVal;
-    Deq tempD;
-    Deq posD;
-    Deq limD;
-    Deq tempCounter;
+    Deq jCounter;
+    Deq savedD;
+    Deq limDeq;
+    int swapped;
+    int v1, v2;
+    int doneInner;
+
     if (isEmpty(d)){
         return;
     }
-    makeDeq(&tempD);
-    makeDeq(&posD);
-    makeDeq(&limD);
-    makeDeq(&tempCounter);
-    while (done){
-        done = 0;
-        clearDeq(&limD);
-        clearDeq(&posD);
-        while (!isEmpty(d)){
-            tempVal = popFront(d);
-            pushBack(&tempD, tempVal);
-            pushBack(&limD, 1);
-        }
-        while (!isEmpty(&tempD)){
-            tempVal = popFront(&tempD);
-            pushBack(d, tempVal);
-        }
-        tempVal = popBack(&limD);
+    makeDeq(&jCounter);
+    makeDeq(&savedD);
+    makeDeq(&limDeq);
 
-        while (!isEmpty(&limD)){
-            tempVal = popFront(&limD);
-            while (!isEmpty(&posD)){
-                tempVal = popFront(&posD);
-                pushBack(&tempCounter, tempVal);
-            }
-            while (!isEmpty(&tempCounter)){
-                tempVal = popFront(&tempCounter);
-                pushBack(&posD, tempVal);
-                tempVal = popFront(d);
-                pushBack(&tempD, tempVal);
-            }
-            prevVal = popFront(d);
-            curVal = popFront(d);
+    do {
+        swapped = 0;
+        clearDeq(&jCounter);
+        doneInner = 0;
 
-            if (prevVal > curVal){
-                pushFront(d, prevVal);
-                pushFront(d, curVal);
-                done = 1;
+        while (!doneInner){
+            roll(d, &jCounter, &savedD, &limDeq);
+
+            if (isEmpty(d)){
+                returnToD(d, &savedD);
+                doneInner = 1;
+                break;
             }
-            else{
-                pushFront(d, curVal);
-                pushFront(d, prevVal);
+
+            v1 = popFront(d);
+            if (isEmpty(d)){
+                pushFront(d, v1);
+                returnToD(d, &savedD);
+                doneInner = 1;
+                break;
             }
-            while (!isEmpty(&tempD)){
-                tempVal = popBack(&tempD);
-                pushFront(d, tempVal);
+
+            v2 = popFront(d);
+
+            if (v1 > v2){
+                pushFront(d, v1);
+                pushFront(d, v2);
+                swapped = 1;
+            } else {
+                pushFront(d, v2);
+                pushFront(d, v1);
             }
-            pushBack(&posD, 1);
+
+            returnToD(d, &savedD);
+
+            pushBack(&jCounter, 1);
         }
-    }
+    } while (swapped);
 
-    clearDeq(&tempD);
-    clearDeq(&posD);
-    clearDeq(&limD);
-    clearDeq(&tempCounter);
+    clearDeq(&jCounter);
+    clearDeq(&savedD);
+    clearDeq(&limDeq);
 }
 
-// void bubbleSort(Deq *d){
-//     int done=1;
-//     int prevVal;
-//     int curVal;
-//     int tempVal;
-//     Deq tempD;
-//     //int k;// todo: fix naming
-//     if (isEmpty(d)){
-//         return;
-//     }
-//     makeDeq(&tempD);
-//     //pushBack(d, INT_MAX);
-//     while (done){
-//         done=0;
-//         prevVal = popFront(d);
-//         while (!isEmpty(d)){
-//             curVal = popFront(d);
-//             if (prevVal>curVal){
-//                 pushBack(&tempD, curVal);
-//                 done = 1;
-//             }
-//             else{
-//                 pushBack(&tempD, prevVal);
-//                 prevVal = curVal;
-//             }
-//         }
-//         pushBack(&tempD, prevVal);
-//         while (!isEmpty(&tempD)){
-//             tempVal= popFront(&tempD);
-//             pushBack(d, tempVal);
-//         }
-        
-//     }
-//     clearDeq(&tempD);
-// }
 
 
 

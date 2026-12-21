@@ -23,10 +23,10 @@ void fillRandom(Deq *d, int n){
 }
 
 void runBenchmark(){
-    int minSize = 1;
-    int maxSize = 20;
-    int step = 1;
-    int repeats = 10;
+    int minSize = 5;
+    int maxSize = 50;
+    int step = 3;
+    int repeats = 15;
     double bubbleTotal;
     double heapTotal;
     double t0;
